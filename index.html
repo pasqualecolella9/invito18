@@ -44,7 +44,7 @@ p{margin:0;max-width:440px}
 .seal{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#8c3b35,#6b2523 55%,#431515);box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,200,180,.25),inset 0 -3px 6px rgba(0,0,0,.45)}
 .seal::before{inset:10px}.seal span{font-size:32px}
 body{display:flex;flex-direction:column}
-#luogo{order:1}#foto{order:2}#dediche{order:3}#after{order:4}
+#luogo{order:1}#foto{order:2}#dediche{order:3}
 #luogo{overflow:hidden}
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--bg2)}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.5) saturate(.85);animation:kb 25s linear infinite}
@@ -57,11 +57,8 @@ body{display:flex;flex-direction:column}
 #dediche{overflow:hidden}
 #dediche>*:not(.bg){position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 #dediche input,#dediche textarea,#dediche select{text-shadow:none}
-.bg.three img{animation:kb3 21s linear infinite}
-@keyframes kb3{0%{opacity:0;transform:scale(1.04) translateX(-1%)}6%{opacity:.5}30%{opacity:.5}36%{opacity:0;transform:scale(1.14) translateX(1.5%)}100%{opacity:0;transform:scale(1.14) translateX(1.5%)}}
-#after,#foto{overflow:hidden}
+#foto{overflow:hidden}
 #foto>*:not(.bg){position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.75)}
-#after>*:not(.bg){position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.75)}
 #hero{min-height:82vh;min-height:82svh;gap:22px;justify-content:center}
 #hero .nm{font-weight:700;font-size:13px;letter-spacing:.32em;text-transform:uppercase}
 #hero h1{font-size:clamp(46px,13vw,72px);margin:0;-webkit-text-stroke:.8px var(--ink)}
@@ -139,7 +136,7 @@ section.in .pic:nth-child(2){transition-delay:.25s}section.in .pic:nth-child(3){
   <p class="lead">a celebrare con lui il suo 18° compleanno.</p>
   <div class="ww">
     <div class="side l"><div class="eyebrow">Dove</div><div class="big">Contrada Almoro<br>Capua</div></div>
-    <div class="side r"><div class="eyebrow">Quando</div><div class="big">16 gennaio 2027<br>ore 20:00</div></div>
+    <div class="side r"><div class="eyebrow">Quando</div><div class="big">16 gennaio 2027<br>ore 20:30</div></div>
   </div>
   <div class="dc"><div class="eyebrow">Dress code</div><div class="big">Elegante</div></div>
   <button class="seal" onclick="openRsvp()" aria-label="Conferma"></button>
@@ -153,20 +150,11 @@ section.in .pic:nth-child(2){transition-delay:.25s}section.in .pic:nth-child(3){
   <h2>Foto &amp; gruppo</h2>
   <p>Entra nel gruppo WhatsApp della serata: foto, video e tutte le informazioni sono lì.</p>
   <div class="row">
-    <a class="btn solid" href="https://chat.whatsapp.com/I7CGyCOdJ8ZLhjpWd0ADm7?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Gruppo WhatsApp</a>
+    <a class="btn solid" href="https://chat.whatsapp.com/I7CGyCOdJ8ZLhjpWd0ADm7?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Foto, video e gruppo WhatsApp</a>
   </div>
 </section>
 
 
-
-<section class="alt fade" id="after">
-  <div class="bg three"><img alt="" style="animation-delay:0s" src="img/after-1.jpg"><img alt="" style="animation-delay:7s" src="img/after-2.jpg"><img alt="" style="animation-delay:14s" src="img/after-3.jpg"></div>
-  <div class="eyebrow">La serata continua</div>
-  <h2>Torta &amp; After party</h2>
-  <div class="rule"></div>
-  <p>Dopo la festa ci sarà il taglio della torta, e subito dopo l’after party.</p>
-  <p class="caps" style="color:var(--gold)">Ci tengo davvero: non mancare</p>
-</section>
 
 <section class="alt2 fade" id="luogo">
   <div class="bg"><img alt="" style="object-position:50% 50%;animation-delay:0s" src="img/luogo-1.jpg"><img alt="" style="object-position:50% 50%;animation-delay:5s" src="img/luogo-2.jpg"><img alt="" style="object-position:50% 50%;animation-delay:10s" src="img/luogo-3.jpg"><img alt="" style="object-position:50% 40%;animation-delay:15s" src="img/luogo-4.jpg"><img alt="" style="object-position:22% 50%;animation-delay:20s" src="img/luogo-5.jpg"></div>
@@ -202,8 +190,6 @@ section.in .pic:nth-child(2){transition-delay:.25s}section.in .pic:nth-child(3){
       <label>Intolleranze o allergie</label><input id="int" placeholder="Nessuna">
       <label>Userai la navetta?</label>
       <select id="nav"><option>Sì</option><option>No</option></select>
-      <label>Ti fermi all’after party?</label>
-      <select id="aft"><option>Sì, ci sarò</option><option>Non lo so ancora</option><option>No</option></select>
       <div style="margin-top:24px"><button class="btn solid" id="rsvpBtn" onclick="sendRsvp()">Conferma presenza</button></div>
       <p id="err" style="color:#e9a0a0;font-size:14px;margin-top:10px"></p>
     </div>
@@ -212,10 +198,9 @@ section.in .pic:nth-child(2){transition-delay:.25s}section.in .pic:nth-child(3){
       <h2 id="okTitle"></h2>
       <div class="rule"></div>
       <div class="info">
-        <div><div class="eyebrow">Orario</div>La festa inizia alle 20:00. Ti chiediamo di essere lì per le 20:00 in punto.</div>
+        <div><div class="eyebrow">Orario</div>Ti aspettiamo al ristorante alle 20:30. Ti chiediamo di essere puntuale.</div>
         <div><div class="eyebrow">Luogo</div>Contrada Almoro, Via Padula 1, Capua (CE)</div>
         <div><div class="eyebrow">Dress code</div>Elegante</div>
-        <div><div class="eyebrow">After party</div>Dopo la festa c’è il taglio della torta e poi l’after party: ci tengo che ci sia anche tu.</div>
         <div><div class="eyebrow">Navetta</div><span id="okNav"></span></div>
       </div>
       <div style="margin-top:22px"><button class="btn" onclick="closeM()">Chiudi</button></div>
@@ -238,9 +223,9 @@ async function sendRsvp(){
   if(!ready()){$("err").textContent="Il sito non è ancora collegato.";return}
   $("err").textContent="";busy(b,true,"Invio…");
   try{
-    await post({type:"rsvp",nome:n,intolleranze:$("int").value.trim()||"nessuna",navetta:v,after:$("aft").value});
+    await post({type:"rsvp",nome:n,intolleranze:$("int").value.trim()||"nessuna",navetta:v});
     $("okTitle").textContent="Grazie, "+n.split(/\s+/)[0]+"!";
-    $("okNav").textContent="Ti daremo i dettagli di partenza sul gruppo successivamente.";
+    $("okNav").innerHTML='Per la navetta entra nel gruppo WhatsApp: lì ti daremo i dettagli di partenza.<br><a class="btn solid" style="margin-top:12px" href="https://chat.whatsapp.com/I7CGyCOdJ8ZLhjpWd0ADm7?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entra nel gruppo</a>';
     $("okNav").parentNode.style.display=v==="Sì"?"":"none";
     $("formView").style.display="none";$("okView").style.display="block";
   }catch(e){$("err").textContent="Non sono riuscito a inviare. Controlla la connessione e riprova.";busy(b,false,"Conferma presenza")}
